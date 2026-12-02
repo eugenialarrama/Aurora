@@ -21,6 +21,10 @@ namespace Aurora.Persistencia
         {
             return new PCliente().Desactivar(pId);
         }
+        public int ProximoClienteId()
+        {
+            return new PCliente().ProximoId();
+        }
         #endregion
 
         #region "Depositos"
@@ -39,6 +43,10 @@ namespace Aurora.Persistencia
         public bool ModificarDeposito(Deposito mDeposito)
         {
             return new PDeposito().Modificar(mDeposito);
+        }
+        public int ProximoDepositoId()
+        {
+            return new PDeposito().ProximoId();
         }
         #endregion
 
@@ -59,6 +67,10 @@ namespace Aurora.Persistencia
         {
             return new PTipoEquipamiento().Modificar(mTipo);
         }
+        public int ProximoTipoEquipamientoId()
+        {
+            return new PTipoEquipamiento().ProximoId();
+        }
         #endregion
 
         #region "Unidades"
@@ -77,6 +89,10 @@ namespace Aurora.Persistencia
         public bool ModificarUnidad(UnidadEquipamiento mUnidad)
         {
             return new PUnidadEquipamiento().Modificar(mUnidad);
+        }
+        public int ProximoUnidadId()
+        {
+            return new PUnidadEquipamiento().ProximoId();
         }
         #endregion
 
@@ -108,6 +124,67 @@ namespace Aurora.Persistencia
         public bool CambiarEstadoSolicitud(int pId, string pEstado)
         {
             return new PSolicitud().CambiarEstado(pId, pEstado);
+        }
+        public bool ModificarSolicitud(SolicitudAlquiler mSolicitud)
+        {
+            return new PSolicitud().Modificar(mSolicitud);
+        }
+        #endregion
+
+        #region "Contrataciones"
+        public List<Contratacion> ListaContrataciones()
+        {
+            return new PContratacion().ListaContrataciones();
+        }
+        public bool AltaContratacion(Contratacion mContratacion)
+        {
+            return new PContratacion().Alta(mContratacion);
+        }
+        public int ProximaContratacionId()
+        {
+            return new PContratacion().ProximoId();
+        }
+        public int ProximaLineaContratacionId()
+        {
+            return new PContratacion().ProximoIdLinea();
+        }
+        public bool SustituirUnidad(int pIdLinea, int pIdUnidadVieja, int pIdUnidadNueva)
+        {
+            return new PContratacion().SustituirUnidad(pIdLinea, pIdUnidadVieja, pIdUnidadNueva);
+        }
+        #endregion
+
+        #region "Devoluciones"
+        public List<Devolucion> ListaDevoluciones()
+        {
+            return new PDevolucion().ListaDevoluciones();
+        }
+        public bool AltaDevolucion(Devolucion mDevolucion)
+        {
+            return new PDevolucion().Alta(mDevolucion);
+        }
+        public int ProximoDevolucionId()
+        {
+            return new PDevolucion().ProximoId();
+        }
+        public int ProximoDetalleDevolucionId()
+        {
+            return new PDevolucion().ProximoIdDetalle();
+        }
+        #endregion
+
+        #region "Pagos"
+        public List<Pago> ListaPagos()
+        {
+            return new PPago().ListaPagos();
+        }
+        public bool AltaPago(Pago mPago)
+        {
+            return new PPago().Alta(mPago);
+        }
+        public int ProximoPagoId()
+        {
+            return new PPago().ProximoId();
         }
         #endregion
     }

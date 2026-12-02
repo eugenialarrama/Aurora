@@ -1,0 +1,71 @@
+﻿@page
+@model Aurora.Pages.PageDevolucion.AltaModel
+@{
+    ViewData["Title"] = "Registrar devolución";
+}
+<div class="text-left">
+    <h1 class="display-4 text-center">Registrar Devolución</h1>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Contratación</dt>
+        <dd class="col-sm-9">@Model.contratacion.Id</dd>
+        <dt class="col-sm-3">Cliente</dt>
+        <dd class="col-sm-9">@Model.contratacion.Solicitud.Cliente.Nombre</dd>
+        <dt class="col-sm-3">Evento</dt>
+        <dd class="col-sm-9">@Model.contratacion.Solicitud.Evento.Nombre</dd>
+    </dl>
+    <hr />
+    <form method="post">
+        <input type="hidden" asp-for="idCont" />
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th>Unidad</th>
+                    <th>Tipo</th>
+                    <th>Estado al recibirla</th>
+                    <th>Cargo adicional</th>
+                    <th>Observación</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (Dominio.UnidadEquipamiento unaUnidad in Model.Unidades)
+                {
+                    <tr>
+                        <td>@unaUnidad.Identificador</td>
+                        <td>@unaUnidad.Tipo.Nombre</td>
+                        <td>
+                            <select class="form-control" name="estado_@unaUnidad.Id">
+                                <option value="">Seleccione</option>
+                                @foreach (string unEstado in Model.Estados)
+                                {
+                                    <option value="@unEstado" selected="@(Model.Valor("estado_" + unaUnidad.Id) == unEstado)">@unEstado</option>
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <input class="form-control" type="number" min="0" step="1" name="cargo_@unaUnidad.Id" value="@Model.Valor("cargo_" + unaUnidad.Id)" />
+                        </td>
+                        <td>
+                            <input class="form-control" type="text" maxlength="200" name="obs_@unaUnidad.Id" value="@Model.Valor("obs_" + unaUnidad.Id)" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <hr />
+        <div class="row">
+            <div class="mt-2">
+                <button class="btn btn-success" type="submit" asp-page-handler="Guardar">Guardar</button>
+                <a class="btn btn-warning" asp-page="/PageContratacion/Detalle" asp-route-id="@Model.contratacion.Id">Volver</a>
+            </div>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <br />
+        <div class="alert alert-danger" role="alert">
+            @Model.Mensaje
+        </div>
+    }
+</div>

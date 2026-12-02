@@ -1,0 +1,71 @@
+﻿@page
+@model Aurora.Pages.PageContratacion.SustituirModel
+@{
+    ViewData["Title"] = "Sustituir unidad";
+}
+<div class="text-left">
+    <h1 class="display-4 text-center">Sustituir una Unidad</h1>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Contratación</dt>
+        <dd class="col-sm-9">@Model.contratacion.Id</dd>
+        <dt class="col-sm-3">Tipo de equipamiento</dt>
+        <dd class="col-sm-9">@Model.linea.Tipo.Nombre</dd>
+        <dt class="col-sm-3">Unidad a sustituir</dt>
+        <dd class="col-sm-9">@Model.unidadActual.Identificador</dd>
+        <dt class="col-sm-3">Evento</dt>
+        <dd class="col-sm-9">@Model.contratacion.FechaInicio.ToString("dd/MM/yyyy HH:mm") a @Model.contratacion.FechaFin.ToString("HH:mm")</dd>
+    </dl>
+    <hr />
+    <form method="post">
+        <input type="hidden" asp-for="idCont" />
+        <input type="hidden" asp-for="idLin" />
+        <input type="hidden" asp-for="idVieja" />
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="idNueva">Unidad que la reemplaza:</label>
+                    <select class="form-control" id="idNueva" asp-for="idNueva">
+                        <option value="">Seleccione una Unidad</option>
+                        @foreach (Dominio.UnidadEquipamiento unaUnidad in Model.Candidatas)
+                        {
+                            <option value="@unaUnidad.Id">@unaUnidad.Identificador</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="estadoViejo">Estado en que queda la unidad anterior:</label>
+                    <select class="form-control" id="estadoViejo" asp-for="estadoViejo">
+                        @foreach (string unEstado in Model.Estados)
+                        {
+                            <option value="@unEstado">@unEstado</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+        @if (!Model.Candidatas.Any())
+        {
+            <div class="alert alert-warning" role="alert">
+                No hay unidades disponibles de este tipo para esa fecha y horario.
+            </div>
+        }
+        <hr />
+        <div class="row">
+            <div class="mt-2">
+                <button class="btn btn-success" type="submit" asp-page-handler="Sustituir">Sustituir</button>
+                <a class="btn btn-warning" asp-page="./Detalle" asp-route-id="@Model.contratacion.Id">Volver</a>
+            </div>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <br />
+        <div class="alert alert-danger" role="alert">
+            @Model.Mensaje
+        </div>
+    }
+</div>

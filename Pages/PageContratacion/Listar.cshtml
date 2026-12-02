@@ -1,0 +1,50 @@
+﻿@page
+@model Aurora.Pages.PageContratacion.ListarModel
+@{
+    ViewData["Title"] = "Listado de contrataciones";
+}
+<div>
+    <h1 class="display-4 text-center">Listado de Contrataciones</h1>
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Solicitud</th>
+                <th>Cliente</th>
+                <th>Evento</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Importe total</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Contrataciones != null && Model.Contrataciones.Any())
+            {
+                @foreach (Dominio.Contratacion unaContratacion in Model.Contrataciones)
+                {
+                    <tr>
+                        <td>@unaContratacion.Id</td>
+                        <td>@unaContratacion.Fecha.ToShortDateString()</td>
+                        <td>@unaContratacion.Solicitud.Id</td>
+                        <td>@unaContratacion.Solicitud.Cliente.Nombre</td>
+                        <td>@unaContratacion.Solicitud.Evento.Nombre</td>
+                        <td>@unaContratacion.FechaInicio.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@unaContratacion.FechaFin.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>$@unaContratacion.ImporteTotal</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" asp-page="./Detalle" asp-route-id="@unaContratacion.Id">Detalle</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9" class="text-center">No hay Contrataciones ingresadas</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
