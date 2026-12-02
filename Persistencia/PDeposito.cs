@@ -68,6 +68,15 @@ namespace Aurora.Persistencia
 
             return Conexion.Ejecutar(sql);
         }
+        public int ProximoId()
+        {
+            string sql = "SELECT (ISNULL(MAX(id),0)+1) FROM Deposito";
+            DataSet datos = Conexion.Consultar(sql);
+            DataRowCollection filas = datos.Tables[0].Rows;
+            var campo = filas[0];
+            int Id = int.Parse(campo[0].ToString());
+            return Id;
+        }
     }
 }
 

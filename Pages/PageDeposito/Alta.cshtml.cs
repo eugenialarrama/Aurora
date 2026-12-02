@@ -7,8 +7,11 @@ namespace Aurora.Pages.PageDeposito
     public class AltaModel : PageModel
     {
         public string Mensaje { get; set; } = "";
+        public int id { get; set; }
         public void OnGet()
         {
+            Controladora unaControladora = new Controladora();
+            id = unaControladora.ProximoIdDeposito();
         }
 
         public IActionResult OnPostAgregar()

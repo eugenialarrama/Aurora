@@ -105,5 +105,25 @@ namespace Aurora.Persistencia
 
             return Conexion.Ejecutar(sql);
         }
+        public bool Modificar(SolicitudAlquiler unaSolicitud)
+        {
+            string sql = "UPDATE SolicitudAlquiler "
+                + "SET idCliente = " + unaSolicitud.Cliente.Id + " "
+                + "WHERE id = " + unaSolicitud.Id.ToString();
+
+            if (Conexion.Ejecutar(sql))
+            {
+                PEvento unaPEvento = new PEvento();
+                if (unaPEvento.Modificar(unaSolicitud.Evento))
+                {
+                    string sqlLineas = "DELETE FROM LineaSolicitud WHERE idSolicitud = " + unaSolicitud.Id.ToString();
+                    if (Conexion.Ejecutar(sqlLineas))
+                    {
+                        return AltaLineas(unaSolicitud.Lineas, unaSolicitud.Id);
+                    }
+                }
+            }
+            return false;
+        }
     }
 }

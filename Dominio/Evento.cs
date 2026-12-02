@@ -28,6 +28,20 @@
             aHoraFin = pHoraFin;
             aCantAsistentes = pCantAsistentes;
         }
+        public DateTime FechaHoraInicio()
+        {
+            return aFecha + aHoraInicio;
+        }
+
+        public DateTime FechaHoraFin()
+        {
+            DateTime Fin = aFecha + aHoraFin;
+            if (aHoraFin < aHoraInicio)
+            {
+                Fin = Fin.AddDays(1);
+            }
+            return Fin;
+        }
     }
 }
 

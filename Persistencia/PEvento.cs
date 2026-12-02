@@ -47,5 +47,19 @@ namespace Aurora.Persistencia
             int Id = int.Parse(campo[0].ToString());
             return Id;
         }
+        public bool Modificar(Evento unEvento)
+        {
+            string sql = "UPDATE Evento "
+                + "SET nombre = '" + unEvento.Nombre + "',"
+                + "fecha = '" + unEvento.Fecha.ToString("yyyy-MM-dd") + "',"
+                + "ubicacion = '" + unEvento.Ubicacion + "',"
+                + "horaInicio = '" + unEvento.HoraInicio.ToString() + "',"
+                + "horaFin = '" + unEvento.HoraFin.ToString() + "',"
+                + "cantAsistentes = " + unEvento.CantAsistentes + " "
+                + "WHERE id = " + unEvento.Id.ToString();
+
+            return Conexion.Ejecutar(sql);
+        }
+
     }
 }

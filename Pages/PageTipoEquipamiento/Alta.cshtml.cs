@@ -8,11 +8,12 @@ namespace Aurora.Pages.PageTipoEquipamiento
     {
         public List<Deposito> Depositos { get; set; }
         public string Mensaje { get; set; } = "";
-
+        public int id { get; set; }
         public void OnGet()
         {
             Controladora unaControladora = new Controladora();
             Depositos = unaControladora.ListarDepositos();
+            id = unaControladora.ProximoIdTipoEquipamiento();
         }
 
         public IActionResult OnPostAgregar()

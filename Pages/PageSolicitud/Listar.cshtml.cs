@@ -15,23 +15,17 @@ namespace Aurora.Pages.PageSolicitud
             Solicitudes = unaControladora.ListarSolicitudes();
         }
 
-        public IActionResult OnPostAceptar(int id)
+            public IActionResult OnPostAceptar(int id)
         {
             Controladora unaControladora = new Controladora();
             unaControladora.ListarSolicitudes();
-            SolicitudAlquiler unaSolicitud = unaControladora.BuscarSolicitud(id);
+            Mensaje = unaControladora.AceptarSolicitud(id);
 
-            if (unaSolicitud != null)
+            if (Mensaje == "")
             {
-                string Faltante = unaControladora.VerificarDisponibilidad(unaSolicitud);
-                if (Faltante != "")
-                {
-                    Mensaje = Faltante;
-                    Solicitudes = unaControladora.ListarSolicitudes();
-                    return Page();
-                }
+                return Redirect("/PageContratacion/Listar");
             }
-            CambiarEstado(id, "Aceptada");
+            Solicitudes = unaControladora.ListarSolicitudes();
             return Page();
         }
         

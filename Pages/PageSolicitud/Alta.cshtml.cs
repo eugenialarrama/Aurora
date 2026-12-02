@@ -154,9 +154,9 @@ namespace Aurora.Pages.PageSolicitud
                 {
                     throw new Exception("La fecha del evento no puede ser anterior a hoy");
                 }
-                if (HoraFin <= HoraInicio)
+                if (HoraFin == HoraInicio)
                 {
-                    throw new Exception("La hora de fin debe ser posterior a la hora de inicio");
+                    throw new Exception("La hora de fin no puede ser igual a la hora de inicio");
                 }
                 if (Asistentes <= 0)
                 {

@@ -39,6 +39,7 @@
                                 <a class="btn btn-primary btn-sm" asp-page="./Detalle" asp-route-id="@unaSolicitud.Id">Detalle</a>
                                 @if (unaSolicitud.Estado == "Pendiente")
                                 {
+                                    <a class="btn btn-secondary btn-sm" asp-page="./Modificar" asp-route-id="@unaSolicitud.Id">Modificar</a>
                                     <button class="btn btn-success btn-sm" type="submit" asp-page-handler="Aceptar" asp-route-id="@unaSolicitud.Id">Aceptar</button>
                                     <button class="btn btn-warning btn-sm" type="submit" asp-page-handler="Rechazar" asp-route-id="@unaSolicitud.Id">Rechazar</button>
                                 }
