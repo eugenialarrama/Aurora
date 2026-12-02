@@ -1,0 +1,75 @@
+﻿@page
+@model Aurora.Pages.PageReportes.EquipamientoMasAlquiladoModel
+@{
+    ViewData["Title"] = "Equipamiento más alquilado";
+}
+<div>
+    <h1 class="display-4 text-center">Equipamiento más alquilado</h1>
+
+    <form method="post">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="idTipo">Tipo de equipamiento:</label>
+                    <select class="form-control" id="idTipo" name="idTipo" asp-for="idTipo">
+                        <option value="">Seleccione un Tipo</option>
+                        @foreach (Dominio.TipoEquipamiento unTipo in Model.Tipos)
+                        {
+                            <option value="@unTipo.Id">@unTipo.Nombre</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <button class="btn btn-success" style="margin-top: 23px;" type="submit" asp-page-handler="Listar">Listar</button>
+            </div>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+    }
+
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Evento</th>
+                <th>Importe</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Contrataciones != null && Model.Contrataciones.Any())
+            {
+                @foreach (Dominio.Contratacion unaContratacion in Model.Contrataciones)
+                {
+                    <tr>
+                        <td>@unaContratacion.Id</td>
+                        <td>@unaContratacion.Fecha.ToShortDateString()</td>
+                        <td>@unaContratacion.Solicitud.Cliente.Nombre</td>
+                        <td>@unaContratacion.Solicitud.Evento.Nombre</td>
+                        <td>$@unaContratacion.ImporteTotal</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" asp-page="/PageContratacion/Detalle" asp-route-id="@unaContratacion.Id">Detalle</a>
+                        </td>
+                    </tr>
+                }
+                <tr>
+                    <td colspan="6" class="text-right">
+                        Este equipamiento participó en <strong>@Model.CantContrataciones</strong> contrataciones, con un total de <strong>@Model.CantUnidades</strong> unidades alquiladas
+                    </td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">No hay Contrataciones ingresadas</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

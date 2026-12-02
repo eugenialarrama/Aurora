@@ -1,0 +1,90 @@
+﻿@page
+@model Aurora.Pages.PageReportes.IncidenciasDevolucionesModel
+@{
+    ViewData["Title"] = "Incidencias en devoluciones";
+}
+<div>
+    <h1 class="display-4 text-center">Incidencias en devoluciones</h1>
+
+    <form method="post">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="idTipo">Tipo de equipamiento:</label>
+                    <select class="form-control" id="idTipo" name="idTipo" asp-for="idTipo">
+                        <option value="0">Todos los tipos</option>
+                        @foreach (Dominio.TipoEquipamiento unTipo in Model.Tipos)
+                        {
+                            <option value="@unTipo.Id">@unTipo.Nombre</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="incidencia">Tipo de incidencia:</label>
+                    <select class="form-control" id="incidencia" name="incidencia" asp-for="incidencia">
+                        <option value="Todas">Todas</option>
+                        <option value="Con daños">Con daños</option>
+                        <option value="Faltante">Faltante</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <button class="btn btn-success" style="margin-top: 23px;" type="submit" asp-page-handler="Listar">Listar</button>
+            </div>
+        </div>
+    </form>
+
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th>Devolución</th>
+                <th>Fecha</th>
+                <th>Equipamiento</th>
+                <th>Incidencia</th>
+                <th>Cargo adicional</th>
+                <th>Observación</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Devoluciones != null && Model.Devoluciones.Any())
+            {
+                @foreach (Dominio.Devolucion unaDevolucion in Model.Devoluciones)
+                {
+                    @foreach (Dominio.DetalleDevolucion unDetalle in unaDevolucion.Detalles)
+                    {
+                        @if (Model.Coincide(unDetalle))
+                        {
+                            <tr>
+                                <td>@unaDevolucion.Id</td>
+                                <td>@unaDevolucion.Fecha.ToShortDateString()</td>
+                                <td>@unDetalle.Unidad.Tipo.Nombre (@unDetalle.Unidad.Identificador)</td>
+                                <td>@unDetalle.Estado</td>
+                                <td>$@unDetalle.CargoAdicional</td>
+                                <td>@unDetalle.Observacion</td>
+                                <td>
+                                    <a class="btn btn-primary btn-sm" asp-page="/PageContratacion/Detalle" asp-route-id="@unaDevolucion.Contratacion.Id">Detalle</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                }
+                <tr>
+                    <td colspan="7" class="text-right">
+                        Devoluciones con incidencias: <strong>@Model.CantDevoluciones</strong>.
+                        Incidencias: <strong>@Model.CantIncidencias</strong>.
+                        Cargos adicionales generados: <strong>$@Model.TotalCargos</strong>
+                    </td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center">No hay incidencias ingresadas</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

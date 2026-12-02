@@ -7,6 +7,8 @@ a.navbar-brand {
   word-break: break-all;
 }
 
+
+
 a {
   color: #0077cc;
 }
@@ -24,7 +26,7 @@ a {
 }
 
 .border-top {
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid #f8b5ef;
 }
 .border-bottom {
   border-bottom: 1px solid #e5e5e5;

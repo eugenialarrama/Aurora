@@ -1,0 +1,88 @@
+﻿@page
+@model Aurora.Pages.PageReportes.ContratacionesXClienteModel
+@{
+    ViewData["Title"] = "Contrataciones por cliente";
+}
+<div>
+    <h1 class="display-4 text-center">Contrataciones por Cliente</h1>
+
+    <form method="post">
+        <div class="row">
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="idCliente">Cliente:</label>
+                    <select class="form-control" id="idCliente" name="idCliente" asp-for="idCliente">
+                        <option value="">Seleccione un Cliente</option>
+                        @foreach (Dominio.Cliente unCliente in Model.Clientes)
+                        {
+                            <option value="@unCliente.Id">@unCliente.Nombre</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="fechaDesde">Fecha Desde:</label>
+                    <input type="date" class="form-control" id="fechaDesde" name="fechaDesde" asp-for="fechaDesde" />
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="fechaHasta">Fecha Hasta:</label>
+                    <input type="date" class="form-control" id="fechaHasta" name="fechaHasta" asp-for="fechaHasta" />
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <button class="btn btn-success" style="margin-top: 23px;" type="submit" asp-page-handler="Listar">Listar</button>
+            </div>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+    }
+
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Evento</th>
+                <th>Fecha del evento</th>
+                <th>Importe</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Contrataciones != null && Model.Contrataciones.Any())
+            {
+                @foreach (Dominio.Contratacion unaContratacion in Model.Contrataciones)
+                {
+                    <tr>
+                        <td>@unaContratacion.Id</td>
+                        <td>@unaContratacion.Fecha.ToShortDateString()</td>
+                        <td>@unaContratacion.Solicitud.Evento.Nombre</td>
+                        <td>@unaContratacion.FechaInicio.ToShortDateString()</td>
+                        <td>$@unaContratacion.ImporteTotal</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" asp-page="/PageContratacion/Detalle" asp-route-id="@unaContratacion.Id">Detalle</a>
+                        </td>
+                    </tr>
+                }
+                <tr>
+                    <td colspan="6" class="text-right">
+                        Período consultado: <strong>@Model.fechaDesde.ToShortDateString()</strong> al <strong>@Model.fechaHasta.ToShortDateString()</strong>.
+                        Contrataciones: <strong>@Model.CantContrataciones</strong>. Importe total contratado: <strong>$@Model.TotalContratado</strong>
+                    </td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">No hay Contrataciones ingresadas</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

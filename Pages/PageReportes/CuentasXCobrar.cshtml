@@ -1,0 +1,72 @@
+﻿@page
+@model Aurora.Pages.PageReportes.CuentasXCobrarModel
+@{
+    ViewData["Title"] = "Cuentas por cobrar";
+}
+<div>
+    <h1 class="display-4 text-center">Estado de cuentas por cobrar</h1>
+
+    <form method="post">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="estadoPago">Mostrar:</label>
+                    <select class="form-control" id="estadoPago" name="estadoPago" asp-for="estadoPago">
+                        <option value="Todas">Todas</option>
+                        <option value="Pendientes">Pendientes de pago</option>
+                        <option value="Pagadas">Pagadas</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <button class="btn btn-success" style="margin-top: 23px;" type="submit" asp-page-handler="Listar">Listar</button>
+            </div>
+        </div>
+    </form>
+
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th>Contratación</th>
+                <th>Cliente</th>
+                <th>Importe contratado</th>
+                <th>Cargos adicionales</th>
+                <th>Total a pagar</th>
+                <th>Pagado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Contrataciones != null && Model.Contrataciones.Any())
+            {
+                @foreach (Dominio.Contratacion unaContratacion in Model.Contrataciones)
+                {
+                    <tr>
+                        <td>@unaContratacion.Id</td>
+                        <td>@unaContratacion.Solicitud.Cliente.Nombre</td>
+                        <td>$@unaContratacion.ImporteTotal</td>
+                        <td>$@Model.Cargos(unaContratacion.Id)</td>
+                        <td>$@(unaContratacion.ImporteTotal + Model.Cargos(unaContratacion.Id))</td>
+                        <td>$@Model.Pagado(unaContratacion.Id)</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm" asp-page="/PageContratacion/Detalle" asp-route-id="@unaContratacion.Id">Detalle</a>
+                        </td>
+                    </tr>
+                }
+                <tr>
+                    <td colspan="7" class="text-right">
+                        Total a pagar: <strong>$@Model.TotalAPagar</strong>.
+                        Total pagado: <strong>$@Model.TotalPagado</strong>.
+                        Pendiente de cobro: <strong>$@Model.TotalPendiente</strong>
+                    </td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center">No hay Contrataciones ingresadas</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
