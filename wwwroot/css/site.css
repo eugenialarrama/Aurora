@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap");
+
 html {
   font-size: 14px;
 }
@@ -28,4 +30,322 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+/* ===================== Aurora: estilo propio ===================== */
+
+/* Fondo animado tipo aurora boreal (solo CSS) */
+body {
+  font-family: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  color: #3b4166;
+  background: #0b1026;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 50% at 20% 30%, rgba(0, 255, 170, 0.55), transparent 70%),
+    radial-gradient(35% 45% at 78% 22%, rgba(130, 90, 255, 0.55), transparent 70%),
+    radial-gradient(40% 40% at 55% 78%, rgba(0, 200, 255, 0.45), transparent 70%),
+    radial-gradient(30% 35% at 90% 80%, rgba(255, 90, 200, 0.30), transparent 70%);
+  filter: blur(40px);
+  animation: aurora 20s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  0%   { transform: translate(-4%, -2%) rotate(0deg) scale(1); }
+  50%  { transform: translate(4%, 3%) rotate(6deg) scale(1.1); }
+  100% { transform: translate(-2%, 5%) rotate(-5deg) scale(1.05); }
+}
+
+/* Barra de menu */
+.navbar {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+.navbar-brand {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  background: linear-gradient(90deg, #0aa57a, #2b6cde, #7b3fe4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.navbar .nav-link:hover {
+  color: #2b6cde !important;
+}
+
+/* Panel blanco donde van los contenidos, para que se lea bien */
+main[role="main"] {
+  background: rgba(250, 249, 255, 0.95);
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: "Poppins", "Inter", "Segoe UI", sans-serif;
+  color: #2c3463;
+}
+
+h1.display-4 {
+  font-weight: 600;
+  font-size: 2.2rem;
+  letter-spacing: 0.01em;
+}
+
+/* Botones: colores suaves y elegantes */
+.btn {
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 6px rgba(40, 40, 90, 0.12);
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(40, 40, 90, 0.18);
+}
+
+.btn-sm {
+  padding: 0.25rem 0.8rem;
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #7c83c9;
+  --bs-btn-border-color: #7c83c9;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #6a72bb;
+  --bs-btn-hover-border-color: #6a72bb;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #5d65ad;
+  --bs-btn-active-border-color: #5d65ad;
+}
+
+.btn-success {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #62b3a4;
+  --bs-btn-border-color: #62b3a4;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #52a192;
+  --bs-btn-hover-border-color: #52a192;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #479084;
+  --bs-btn-active-border-color: #479084;
+}
+
+.btn-warning {
+  --bs-btn-color: #5a4524;
+  --bs-btn-bg: #f0cf94;
+  --bs-btn-border-color: #f0cf94;
+  --bs-btn-hover-color: #5a4524;
+  --bs-btn-hover-bg: #e9c27a;
+  --bs-btn-hover-border-color: #e9c27a;
+  --bs-btn-active-color: #5a4524;
+  --bs-btn-active-bg: #e2b665;
+  --bs-btn-active-border-color: #e2b665;
+}
+
+.btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #d98a99;
+  --bs-btn-border-color: #d98a99;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #cc7686;
+  --bs-btn-hover-border-color: #cc7686;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #bf6677;
+  --bs-btn-active-border-color: #bf6677;
+}
+
+.btn-info {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #74b4d8;
+  --bs-btn-border-color: #74b4d8;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #60a3c9;
+  --bs-btn-hover-border-color: #60a3c9;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #5194b9;
+  --bs-btn-active-border-color: #5194b9;
+}
+
+.btn-secondary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #9aa1c0;
+  --bs-btn-border-color: #9aa1c0;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #878fb2;
+  --bs-btn-hover-border-color: #878fb2;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #7881a6;
+  --bs-btn-active-border-color: #7881a6;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #6b73a0;
+  --bs-btn-border-color: #b9bedb;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #9aa1c0;
+  --bs-btn-hover-border-color: #9aa1c0;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #878fb2;
+  --bs-btn-active-border-color: #878fb2;
+  box-shadow: none;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(124, 131, 201, 0.35);
+}
+
+/* Formularios */
+.form-control, .form-select {
+  border-radius: 10px;
+  border: 1px solid #d5d9ec;
+  background-color: #fbfbff;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #9aa1e0;
+}
+
+label {
+  font-weight: 500;
+  color: #4a527f;
+  margin-bottom: 0.25rem;
+}
+
+.alert {
+  border-radius: 12px;
+  border: none;
+}
+
+.alert-danger {
+  background: #fbe9ec;
+  color: #8c3a4a;
+}
+
+.alert-warning {
+  background: #fdf3df;
+  color: #7a5b22;
+}
+
+/* Tablas */
+.table thead th {
+  background: #eceefa;
+  color: #4a527f;
+  font-weight: 600;
+  border-bottom: 2px solid #d5d9ec;
+}
+
+.table > :not(caption) > * > * {
+  background-color: transparent;
+  border-bottom-color: #e6e8f5;
+}
+
+.table-hover tbody tr:hover > * {
+  background: #f1f2fc;
+}
+
+/* Pie de pagina */
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #cfd8ff !important;
+}
+
+.footer a {
+  color: #9ff5d8;
+}
+
+/* Pantalla de inicio: sin panel blanco, la aurora se ve completa */
+main:has(.hero-aurora) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.hero-aurora {
+  padding: 3rem 0 1rem;
+}
+
+.hero-aurora h1 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  background: linear-gradient(90deg, #7dffd6, #7fb8ff, #c9a2ff, #7dffd6);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brillo 8s linear infinite;
+}
+
+@keyframes brillo {
+  from { background-position: 0% 50%; }
+  to   { background-position: 300% 50%; }
+}
+
+.hero-aurora p {
+  color: #e6ebff;
+  font-size: 1.15rem;
+}
+
+main:has(.hero-aurora) hr {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Tarjetas del inicio */
+main:has(.hero-aurora) .card {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border-radius: 14px;
+  height: 100%;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+main:has(.hero-aurora) .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 255, 190, 0.25);
+}
+
+/* Si la persona tiene desactivadas las animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .hero-aurora h1 {
+    animation: none;
+  }
+}
+
+/* Titulos de las tarjetas del inicio (van sobre fondo oscuro) */
+main:has(.hero-aurora) .card h5 {
+  color: #fff;
+}
+
+main:has(.hero-aurora) .card .btn-primary {
+  --bs-btn-bg: rgba(255, 255, 255, 0.22);
+  --bs-btn-border-color: rgba(255, 255, 255, 0.5);
+  --bs-btn-hover-bg: rgba(255, 255, 255, 0.38);
+  --bs-btn-hover-border-color: rgba(255, 255, 255, 0.7);
+  --bs-btn-active-bg: rgba(255, 255, 255, 0.45);
+  --bs-btn-active-border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Ilustraciones de las tarjetas del inicio */
+main:has(.hero-aurora) .card-img-top {
+  height: 150px;
+  object-fit: cover;
+  border-radius: 14px 14px 0 0;
 }
